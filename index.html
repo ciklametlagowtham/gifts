@@ -1,0 +1,541 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love • A Suspenseful Surprise Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Dancing+Script:wght@400;700&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #f472b6;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Romantic gradient background */
+        .hero-bg {
+            background: linear-gradient(135deg, #4c1d95 0%, #db2777 50%, #f472b6 100%);
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts animation */
+        .heart-float {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: floatHeart linear forwards;
+            z-index: 10;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Card hover effect */
+        .surprise-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .surprise-card:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 25px 50px -12px rgb(244 114 182);
+        }
+
+        /* Modal animation */
+        .modal-content {
+            animation: modalPop 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        @keyframes modalPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Suspense loading dots */
+        .loading-dots::after {
+            content: ' .';
+            animation: loadingDots 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#1a0033] text-white min-h-screen overflow-x-hidden">
+
+    <!-- Floating Hearts Container -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-bg min-h-screen flex items-center justify-center relative px-6">
+        <div class="max-w-4xl mx-auto text-center relative z-20">
+            
+            <!-- Decorative top hearts -->
+            <div class="flex justify-center gap-4 mb-8">
+                <span class="text-5xl animate-bounce" style="animation-delay: 0ms;">💖</span>
+                <span class="text-6xl animate-bounce" style="animation-delay: 300ms;">❤️</span>
+                <span class="text-5xl animate-bounce" style="animation-delay: 600ms;">💕</span>
+            </div>
+
+            <h1 id="hero-title" class="title-font text-7xl md:text-8xl font-bold tracking-tighter leading-none mb-4 drop-shadow-2xl">
+                My Darling
+            </h1>
+            
+            <p class="text-3xl md:text-4xl font-light mb-8 tracking-wide text-pink-100">
+                A journey of suspense, love &amp; surprises awaits you...
+            </p>
+
+            <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-xl px-10 py-5 rounded-3xl border border-white/20 mb-12">
+                <div class="w-3 h-3 bg-pink-300 rounded-full animate-pulse"></div>
+                <p class="text-xl font-medium">Only for the most beautiful girl in the world</p>
+                <div class="w-3 h-3 bg-pink-300 rounded-full animate-pulse"></div>
+            </div>
+
+            <!-- Big suspense button -->
+            <button onclick="startJourney()" 
+                    class="group relative px-16 py-8 text-3xl font-semibold bg-white text-[#4c1d95] rounded-3xl overflow-hidden transition-all hover:scale-110 hover:shadow-2xl active:scale-95">
+                <span class="relative z-10 flex items-center gap-4">
+                    BEGIN THE SUSPENSE
+                    <span class="text-4xl group-active:rotate-12 transition">✨</span>
+                </span>
+                <!-- Button shine effect -->
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 translate-x-[-150%] group-hover:translate-x-[300%] transition-transform duration-1000"></div>
+            </button>
+
+            <p class="mt-12 text-pink-200 text-sm tracking-[3px] flex items-center justify-center gap-2">
+                <span class="h-px w-12 bg-pink-200"></span>
+                SCROLL FOR MORE MAGIC
+                <span class="h-px w-12 bg-pink-200"></span>
+            </p>
+
+            <!-- Scroll indicator -->
+            <div class="mt-8 flex justify-center">
+                <div class="animate-bounce text-4xl">↓</div>
+            </div>
+        </div>
+
+        <!-- Decorative corner elements -->
+        <div class="absolute bottom-10 left-10 text-6xl rotate-12 opacity-30">🌹</div>
+        <div class="absolute top-10 right-10 text-6xl -rotate-12 opacity-30">💫</div>
+    </div>
+
+    <!-- Main Content - Revealed after start -->
+    <div id="main-content" class="hidden max-w-6xl mx-auto px-6 py-16">
+
+        <!-- Intro message -->
+        <div class="text-center mb-16">
+            <h2 class="text-5xl title-font mb-4">Hello, my beautiful love...</h2>
+            <p class="max-w-xl mx-auto text-xl text-pink-100 leading-relaxed">
+                I created this just for you. Click each envelope below. 
+                Feel the suspense build... then watch the magic unfold. 
+                Every surprise is filled with love, quotes, and little things that remind me of us.
+            </p>
+            <div class="flex justify-center mt-8 gap-8 text-3xl">
+                <span>💌</span>
+                <span>🌹</span>
+                <span>✨</span>
+                <span>💖</span>
+            </div>
+        </div>
+
+        <!-- Suspense Surprises Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="surprises-grid">
+            <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Extra impressive quotes section -->
+        <div class="mt-24 border-t border-white/10 pt-16">
+            <h3 class="text-center text-4xl title-font mb-12">More whispers of love...</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Quote 1 -->
+                <div class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/10 hover:border-pink-300 transition-all">
+                    <div class="text-5xl mb-6">💫</div>
+                    <p class="italic text-xl leading-relaxed">"You are my today and all of my tomorrows. I love you more than words can say."</p>
+                    <p class="mt-6 text-pink-300 text-sm">— Every sunrise I think of you</p>
+                </div>
+                
+                <!-- Quote 2 -->
+                <div class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/10 hover:border-pink-300 transition-all">
+                    <div class="text-5xl mb-6">🌹</div>
+                    <p class="italic text-xl leading-relaxed">"In a sea of people, my eyes will always search for you. You are my favorite place to be."</p>
+                    <p class="mt-6 text-pink-300 text-sm">— My heart beats only for you</p>
+                </div>
+                
+                <!-- Quote 3 -->
+                <div class="bg-white/10 backdrop-blur-xl p-8 rounded-3xl border border-white/10 hover:border-pink-300 transition-all">
+                    <div class="text-5xl mb-6">💖</div>
+                    <p class="italic text-xl leading-relaxed">"You make me want to be a better man every single day. You are my greatest adventure."</p>
+                    <p class="mt-6 text-pink-300 text-sm">— Forever yours, no matter what</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final big impressive section -->
+        <div class="mt-24 text-center bg-gradient-to-br from-pink-500/10 to-purple-600/10 rounded-3xl py-20 px-8 border border-white/10">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="title-font text-6xl mb-8 leading-none">One last surprise just for you...</h2>
+                <button onclick="finalSurprise()" 
+                        class="px-12 py-6 text-3xl bg-gradient-to-r from-pink-400 to-purple-500 rounded-3xl font-semibold hover:scale-110 transition-all shadow-xl">
+                    Open the Final Gift ❤️
+                </button>
+                <p class="text-pink-200 mt-8 text-lg">This one has extra magic... and a promise from my heart to yours.</p>
+            </div>
+        </div>
+
+        <!-- Footer love note -->
+        <div class="text-center py-16 opacity-75 text-sm">
+            Made with endless love &amp; a little bit of magic • Just for you, my girl • 
+            <span onclick="window.location.reload()" class="cursor-pointer underline">Restart the journey</span>
+        </div>
+    </div>
+
+    <!-- Surprise Modal -->
+    <div id="modal" onclick="if(event.target.id === 'modal') hideModal()" 
+         class="hidden fixed inset-0 bg-black/70 backdrop-blur-lg z-[9999] flex items-center justify-center p-6">
+        
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal-content bg-white/10 backdrop-blur-2xl rounded-3xl max-w-2xl w-full border border-white/20 p-10 shadow-2xl relative">
+            
+            <button onclick="hideModal()" 
+                    class="absolute top-6 right-6 text-white/70 hover:text-white text-3xl leading-none">×</button>
+            
+            <div id="modal-emoji" class="text-8xl text-center mb-6"></div>
+            <h3 id="modal-title" class="title-font text-4xl text-center mb-6"></h3>
+            
+            <!-- Suspense loading inside modal (only shows briefly) -->
+            <div id="modal-loading" class="hidden flex flex-col items-center py-8">
+                <div class="text-2xl mb-4">Building the suspense...</div>
+                <div class="loading-dots text-4xl text-pink-300"></div>
+                <p class="text-pink-100 mt-6 text-center max-w-xs">Something beautiful is coming just for you...</p>
+            </div>
+            
+            <!-- Actual content -->
+            <div id="modal-content" class="hidden">
+                <p id="modal-quote" class="italic text-2xl text-center leading-relaxed text-pink-100"></p>
+                <div id="modal-message" class="mt-10 text-xl text-center leading-relaxed"></div>
+                
+                <!-- Confetti trigger button inside modal (optional extra) -->
+                <div class="flex justify-center mt-10">
+                    <button onclick="launchConfetti()" 
+                            class="flex items-center gap-3 px-8 py-4 bg-white/20 hover:bg-white/30 rounded-2xl text-lg transition">
+                        ✨ Make more magic happen
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-xs text-center text-pink-300 mt-12 tracking-widest">
+                FOR MY GIRL • WITH ALL MY LOVE
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TailwindCSS initialization
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        configUser: userConfig,
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#f472b6'
+                                }
+                            }
+                        }
+                    }
+                },
+                theme(userConfig = {}) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...this.config(userConfig).theme
+                    }
+                },
+                defaultTheme() {
+                    return {}
+                }
+            }
+        }
+        
+        // Create floating hearts everywhere
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container')
+            
+            setInterval(() => {
+                if (Math.random() > 0.3) return // not every interval
+                
+                const heart = document.createElement('div')
+                heart.className = 'heart-float'
+                heart.textContent = ['❤️', '💖', '💕', '💗', '🌹'][Math.floor(Math.random() * 5)]
+                
+                // Random starting position
+                heart.style.left = Math.random() * 100 + 'vw'
+                // Random size
+                const size = Math.random() * 24 + 18
+                heart.style.fontSize = `${size}px`
+                // Random duration
+                const duration = Math.random() * 8000 + 7000
+                heart.style.animationDuration = `${duration}ms`
+                // Random delay
+                heart.style.animationDelay = `-${Math.random() * 3000}ms`
+                
+                container.appendChild(heart)
+                
+                // Cleanup
+                setTimeout(() => {
+                    heart.remove()
+                }, duration)
+            }, 80)
+        }
+        
+        // Confetti explosion function (very impressive)
+        function launchConfetti() {
+            const colors = ['#f472b6', '#c026d3', '#a78bfa', '#ec4899', '#f43f5e']
+            
+            for (let i = 0; i < 180; i++) {
+                const confetti = document.createElement('div')
+                confetti.textContent = ['❤️', '💖', '💕', '💗', '🌹', '✨'][Math.floor(Math.random() * 6)]
+                confetti.style.position = 'fixed'
+                confetti.style.zIndex = '99999'
+                confetti.style.left = Math.random() * 100 + 'vw'
+                confetti.style.top = '-50px'
+                confetti.style.fontSize = Math.random() * 28 + 18 + 'px'
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`
+                confetti.style.pointerEvents = 'none'
+                document.body.appendChild(confetti)
+                
+                const angle = Math.random() * 80 - 20
+                const velocity = Math.random() * 12 + 8
+                
+                confetti.animate([
+                    { 
+                        transform: `translateY(0) rotate(0deg)`,
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translateY(${window.innerHeight + 300}px) rotate(${Math.random() * 1200}deg)`,
+                        opacity: 0 
+                    }
+                ], {
+                    duration: Math.random() * 4200 + 2800,
+                    easing: 'cubic-bezier(0.22, 1, 0.24, 1)'
+                })
+                
+                setTimeout(() => confetti.remove(), 7000)
+            }
+        }
+        
+        // Surprise data - fully customizable
+        const surprisesData = [
+            {
+                id: 1,
+                emoji: "💌",
+                title: "First Whisper",
+                quote: "You are the reason my heart beats faster every time I think of you.",
+                message: "I still get butterflies when I see your name on my phone. You are my favorite notification, my favorite person, and my favorite everything. This is only the beginning of the surprises I have for you, my love."
+            },
+            {
+                id: 2,
+                emoji: "🌹",
+                title: "Secret Rose",
+                quote: "If I could give you one thing in life, I would give you the ability to see yourself through my eyes.",
+                message: "Because in my eyes, you are perfect. This rose will never wilt — just like my love for you. Click again later if you want another surprise rose. 💕"
+            },
+            {
+                id: 3,
+                emoji: "✨",
+                title: "Hidden Magic",
+                quote: "You make the ordinary feel extraordinary. Every moment with you is a fairytale.",
+                message: "I hope this little sparkle reminds you how much you light up my world. You are my wish come true. Keep smiling — the universe is jealous of how beautiful you are."
+            },
+            {
+                id: 4,
+                emoji: "💖",
+                title: "Eternal Promise",
+                quote: "I choose you. Every day. Forever.",
+                message: "No matter where life takes us, my heart will always find its way back to you. You are my home. This is my promise — sealed with a thousand kisses."
+            }
+        ]
+        
+        // Render all surprise cards
+        function renderSurprises() {
+            const grid = document.getElementById('surprises-grid')
+            grid.innerHTML = ''
+            
+            surprisesData.forEach((item, index) => {
+                const cardHTML = `
+                <div onclick="openSurprise(${item.id})" 
+                     class="surprise-card bg-white/10 backdrop-blur-xl border border-white/10 rounded-3xl p-8 cursor-pointer group">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-7xl transition-all group-active:scale-125">${item.emoji}</span>
+                        <span class="text-xs font-medium tracking-[2px] bg-white/10 px-4 py-2 rounded-2xl">SURPRISE #${index + 1}</span>
+                    </div>
+                    <h4 class="text-3xl title-font mb-3">${item.title}</h4>
+                    <p class="text-pink-200 text-sm">Click to unlock the suspense...</p>
+                    <div class="h-px bg-gradient-to-r from-transparent via-pink-300 to-transparent my-8"></div>
+                    <p class="text-xs uppercase opacity-60">A message made only for you</p>
+                </div>`
+                
+                grid.innerHTML += cardHTML
+            })
+        }
+        
+        // Open surprise with suspense delay
+        function openSurprise(id) {
+            const surprise = surprisesData.find(s => s.id === id)
+            if (!surprise) return
+            
+            const modal = document.getElementById('modal')
+            const loadingSection = document.getElementById('modal-loading')
+            const contentSection = document.getElementById('modal-content')
+            
+            // Reset modal
+            document.getElementById('modal-emoji').textContent = surprise.emoji
+            document.getElementById('modal-title').textContent = surprise.title
+            document.getElementById('modal-quote').textContent = surprise.quote
+            document.getElementById('modal-message').innerHTML = `
+                <p class="text-white">${surprise.message}</p>
+                <div class="flex justify-center my-8 text-5xl animate-pulse">💋</div>
+            `
+            
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            
+            // Show suspense loading first
+            loadingSection.classList.remove('hidden')
+            contentSection.classList.add('hidden')
+            
+            // After suspense delay → reveal the magic
+            setTimeout(() => {
+                loadingSection.classList.add('hidden')
+                contentSection.classList.remove('hidden')
+                
+                // Launch confetti the moment it reveals
+                launchConfetti()
+                
+                // Extra floating hearts burst
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div')
+                        heart.style.position = 'fixed'
+                        heart.style.left = (Math.random() * 100) + 'vw'
+                        heart.style.bottom = '20%'
+                        heart.style.fontSize = '30px'
+                        heart.textContent = '💖'
+                        heart.style.zIndex = '99999'
+                        document.body.append(heart)
+                        
+                        heart.animate([
+                            { transform: 'translateY(0) scale(1)', opacity: 1 },
+                            { transform: 'translateY(-600px) scale(0)', opacity: 0 }
+                        ], {
+                            duration: 2200,
+                            easing: 'ease-out'
+                        })
+                        
+                        setTimeout(() => heart.remove(), 2300)
+                    }, i * 8)
+                }
+            }, 2100) // 2.1 seconds of beautiful suspense
+        }
+        
+        function hideModal() {
+            const modal = document.getElementById('modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        // Start the journey (hero button)
+        function startJourney() {
+            const hero = document.querySelector('.hero-bg')
+            const main = document.getElementById('main-content')
+            
+            // Fade out hero smoothly
+            hero.style.transition = 'opacity 1.2s cubic-bezier(0.4, 0, 1, 1)'
+            hero.style.opacity = '0'
+            
+            setTimeout(() => {
+                hero.classList.add('hidden')
+                main.classList.remove('hidden')
+                main.style.opacity = '0'
+                
+                // Fade in main content
+                setTimeout(() => {
+                    main.style.transition = 'opacity 1s'
+                    main.style.opacity = '1'
+                    
+                    // Extra hearts burst on start
+                    launchConfetti()
+                }, 100)
+            }, 1200)
+            
+            // Make sure floating hearts are active
+            createFloatingHearts()
+        }
+        
+        // The final big impressive surprise
+        function finalSurprise() {
+            const modal = document.getElementById('modal')
+            
+            document.getElementById('modal-emoji').innerHTML = `💍<span class="text-6xl ml-4">💖</span>`
+            document.getElementById('modal-title').innerHTML = `My forever promise to you`
+            document.getElementById('modal-quote').innerHTML = `You are the love I never knew I needed... and now I can't live without.`
+            document.getElementById('modal-message').innerHTML = `
+                <div class="text-3xl leading-tight text-center text-pink-100">
+                    I love you more today than yesterday,<br>
+                    and I will love you even more tomorrow.<br><br>
+                    Thank you for being my girl.<br>
+                    You make every day feel like a dream.
+                </div>
+                <div class="my-12 text-7xl flex justify-center gap-6">❤️❤️❤️</div>
+                <p class="text-center text-pink-200 text-xl">This journey never ends. I’m yours, always.</p>
+            `
+            
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+            
+            // Hide loading immediately
+            document.getElementById('modal-loading').classList.add('hidden')
+            document.getElementById('modal-content').classList.remove('hidden')
+            
+            // MASSIVE confetti + hearts
+            launchConfetti()
+            setTimeout(launchConfetti, 400)
+            setTimeout(launchConfetti, 900)
+            
+            // Final message in console for extra fun (visible only to you)
+            console.log('%c❤️❤️❤️ You just made her smile. You are the best boyfriend ever ❤️❤️❤️', 'color:#ec4899; font-size:18px; font-family:Dancing Script')
+        }
+        
+        // Initialize everything
+        window.onload = function() {
+            initializeTailwind()
+            renderSurprises()
+            createFloatingHearts()
+            
+            // Keyboard easter egg for extra impressiveness
+            console.log('%c💕 This interface was specially crafted for your girl by Grok. She’s going to be absolutely blown away. 💕', 'color:#f472b6; font-size:13px')
+        }
+    </script>
+</body>
+</html>
